@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Fórmula Exacta™ — El Sistema de los 4 Tipos de Productos Aromáticos</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rosa: #E8456A;
+  --rosa-deep: #C42E52;
+  --rosa-light: #FDEEF2;
+  --rosa-mid: #F9C5D1;
+  --rosa-suave: #FFF0F3;
+  --blanco: #FFFFFF;
+  --gris-fondo: #F9F4F5;
+  --gris-texto: #6B4B55;
+  --negro: #1F1015;
+  --verde: #27AE60;
+  --verde-light: #E8F8EF;
+  --amarillo: #F5B800;
+  --gris-borde: #EDD8DC;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--gris-fondo);
+  color: var(--negro);
+  min-height: 100vh;
+  padding: 20px 16px 40px;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+  background: var(--rosa);
+  border-radius: 20px;
+  padding: 24px 24px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.header-logo {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* TABS PRODUCTOS */
+.tabs-wrap {
+  background: white;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.tabs-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  margin-bottom: 10px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tab {
+  background: var(--gris-fondo);
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--gris-texto);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.tab .t-ico { font-size: 26px; }
+.tab .t-nombre { font-size: 12px; font-weight: 800; line-height: 1.2; }
+.tab .t-sub { font-size: 10px; font-weight: 600; color: #aaa; line-height: 1.2; }
+
+.tab:hover { border-color: var(--rosa-mid); background: var(--rosa-suave); }
+
+.tab.activo {
+  background: var(--rosa-suave);
+  border-color: var(--rosa);
+  color: var(--rosa-deep);
+}
+.tab.activo .t-sub { color: var(--rosa); }
+
+/* CARD INPUTS */
+.card {
+  background: white;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-header {
+  background: var(--rosa-suave);
+  padding: 12px 18px;
+  border-bottom: 1.5px solid var(--gris-borde);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--rosa-deep);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body { padding: 16px 18px; }
+
+.campo { margin-bottom: 14px; }
+.campo:last-child { margin-bottom: 0; }
+
+.campo label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  margin-bottom: 6px;
+}
+
+.campo select,
+.campo input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  color: var(--negro);
+  background: var(--gris-fondo);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.campo select:focus,
+.campo input:focus {
+  outline: none;
+  border-color: var(--rosa);
+  background: white;
+}
+
+.campo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* BTN CALCULAR */
+.btn-calc {
+  width: 100%;
+  background: var(--rosa);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  padding: 18px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-calc:hover { background: var(--rosa-deep); transform: translateY(-1px); }
+.btn-calc:active { transform: translateY(0); }
+
+/* RESULTADO */
+.resultado {
+  display: none;
+  animation: slideUp 0.35s ease;
+}
+
+.resultado.visible { display: block; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.resultado-titulo {
+  background: var(--verde);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resultado-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--gris-borde);
+  border: 1.5px solid var(--gris-borde);
+  border-top: none;
+}
+
+.res-item {
+  background: white;
+  padding: 16px 10px;
+  text-align: center;
+}
+
+.res-valor {
+  font-family: 'DM Mono', monospace;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--rosa);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.res-label {
+  font-size: 11px;
+  color: var(--gris-texto);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.resultado-tip {
+  background: var(--verde-light);
+  border: 1.5px solid rgba(39,174,96,0.25);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 13px 16px;
+  font-size: 13px;
+  color: #1a6b3a;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+/* ALERTAS ESPECIALES */
+.alerta-especial {
+  background: #FFF8E1;
+  border: 1.5px solid #F5B800;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #7A5C00;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-top: 10px;
+  display: none;
+}
+
+.alerta-especial.visible { display: block; }
+
+/* GUIA PASOS */
+.guia {
+  background: white;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 14px;
+  display: none;
+}
+
+.guia.visible { display: block; }
+
+.guia-header {
+  background: var(--rosa-suave);
+  padding: 12px 18px;
+  border-bottom: 1.5px solid var(--gris-borde);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--rosa-deep);
+}
+
+.guia-body { padding: 16px 18px; }
+
+.paso {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+.paso:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.paso-num {
+  width: 28px; height: 28px;
+  background: var(--rosa);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.paso-texto { font-size: 13px; color: var(--gris-texto); line-height: 1.6; }
+.paso-texto strong { color: var(--negro); }
+
+/* TABLA COLORES */
+.tabla-colores {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.tabla-colores th {
+  background: var(--rosa-suave);
+  color: var(--rosa-deep);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tabla-colores td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--gris-borde);
+  color: var(--gris-texto);
+}
+
+.tabla-colores tr:last-child td { border-bottom: none; }
+
+/* FOOTER */
+.footer-app {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #bbb;
+}
+
+.footer-app strong { color: var(--rosa); }
+
+/* RESET BTN */
+.btn-reset {
+  width: 100%;
+  background: transparent;
+  border: 1.5px solid var(--gris-borde);
+  color: var(--gris-texto);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 100px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover { border-color: var(--rosa-mid); color: var(--rosa); }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">🧮</div>
+    <h1>Calculadora Fórmula Exacta™</h1>
+    <p>El Sistema de los 4 Tipos de Productos Aromáticos™</p>
+  </div>
+
+  <!-- SELECCIÓN DE PRODUCTO -->
+  <div class="tabs-wrap">
+    <div class="tabs-label">¿Qué producto vas a hacer hoy?</div>
+    <div class="tabs">
+      <div class="tab activo" onclick="seleccionarProducto('clasico', this)">
+        <span class="t-ico">🫧</span>
+        <span class="t-nombre">Wax Melts Clásicos</span>
+        <span class="t-sub">Formas sólidas</span>
+      </div>
+      <div class="tab" onclick="seleccionarProducto('tablas', this)">
+        <span class="t-ico">🖼️</span>
+        <span class="t-nombre">Wax Melts en Tablas</span>
+        <span class="t-sub">Placas decorativas</span>
+      </div>
+      <div class="tab" onclick="seleccionarProducto('squeebles', this)">
+        <span class="t-ico">🫙</span>
+        <span class="t-nombre">Wax Squeebles</span>
+        <span class="t-sub">Textura suave</span>
+      </div>
+      <div class="tab" onclick="seleccionarProducto('gel', this)">
+        <span class="t-ico">✨</span>
+        <span class="t-nombre">Wax en Gel</span>
+        <span class="t-sub">Translúcido premium</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="card">
+    <div class="card-header">📦 Tus materiales</div>
+    <div class="card-body">
+
+      <!-- CERA -->
+      <div class="campo" id="campo-cera">
+        <label>Tipo de cera</label>
+        <select id="cera" onchange="resetResultado()">
+          <option value="">Selecciona tu cera...</option>
+          <option value="soja">Cera de soja</option>
+          <option value="parafina">Parafina</option>
+          <option value="coco">Cera de coco</option>
+          <option value="blended">Cera blended (mezcla soja + parafina)</option>
+          <option value="vegetal">Cera vegetal genérica</option>
+        </select>
+      </div>
+
+      <!-- GRAMOS -->
+      <div class="campo">
+        <label>¿Cuántos gramos vas a preparar?</label>
+        <input id="gramos" type="number" placeholder="ej. 200" min="50" max="5000" step="10" oninput="resetResultado()">
+      </div>
+
+      <!-- FRAGANCIA -->
+      <div class="campo">
+        <label>Tipo de fragancia</label>
+        <select id="fragancia" onchange="resetResultado()">
+          <option value="">Selecciona tu fragancia...</option>
+          <option value="aceite">Aceite de fragancia (fragrance oil)</option>
+          <option value="esencial">Aceite esencial natural</option>
+          <option value="sintetica">Fragancia sintética</option>
+        </select>
+      </div>
+
+      <!-- COLORANTE -->
+      <div class="campo" id="campo-colorante">
+        <label>Tipo de colorante</label>
+        <select id="colorante" onchange="resetResultado()">
+          <option value="">Selecciona tu colorante...</option>
+          <option value="polvo">Colorante en polvo</option>
+          <option value="liquido">Colorante líquido</option>
+          <option value="bloques">Colorante en bloques / chips</option>
+          <option value="ninguno">Sin colorante (natural)</option>
+        </select>
+      </div>
+
+      <!-- MOLDE — solo para clásico y squeebles -->
+      <div class="campo" id="campo-molde">
+        <label>Tipo de molde</label>
+        <select id="molde" onchange="resetResultado()">
+          <option value="">Selecciona tu molde...</option>
+          <option value="silicona">Silicona flexible</option>
+          <option value="plastico">Plástico rígido</option>
+          <option value="metal">Metal / aluminio</option>
+          <option value="policarbonato">Policarbonato</option>
+        </select>
+      </div>
+
+      <!-- TEMPERATURA AMBIENTE -->
+      <div class="campo">
+        <label>Temperatura en tu ciudad hoy</label>
+        <select id="clima" onchange="resetResultado()">
+          <option value="">Selecciona...</option>
+          <option value="frio">Fría (menos de 18°C)</option>
+          <option value="templado">Templada (18°C – 26°C)</option>
+          <option value="caliente">Caliente (más de 26°C)</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTÓN CALCULAR -->
+  <button class="btn-calc" onclick="calcular()">
+    🧮 Calcular mi fórmula exacta
+  </button>
+
+  <!-- RESULTADO -->
+  <div class="resultado" id="resultado">
+
+    <div class="resultado-titulo">✅ Tu fórmula exacta está lista</div>
+
+    <div class="resultado-grid">
+      <div class="res-item">
+        <div class="res-valor" id="r-temp">—</div>
+        <div class="res-label">Temperatura de vertido</div>
+      </div>
+      <div class="res-item">
+        <div class="res-valor" id="r-frag">—</div>
+        <div class="res-label">Gramos de fragancia</div>
+      </div>
+      <div class="res-item">
+        <div class="res-valor" id="r-tiempo">—</div>
+        <div class="res-label">Horas de enfriamiento</div>
+      </div>
+    </div>
+
+    <div class="resultado-tip" id="r-tip"></div>
+
+    <!-- COLORANTE EXACTO -->
+    <div class="card" style="margin-top:10px;border-radius:12px;">
+      <div class="card-header">🎨 Cantidad de colorante para <span id="r-gramos-label">—</span>g</div>
+      <div class="card-body">
+        <div id="r-colorante-info" style="font-size:14px;color:var(--gris-texto);line-height:1.7;"></div>
+      </div>
+    </div>
+
+    <!-- ALERTA CLIMA -->
+    <div class="alerta-especial" id="alerta-clima">
+      🌡️ <span id="alerta-clima-texto"></span>
+    </div>
+
+    <!-- GUÍA DE PASOS -->
+    <div class="guia visible" id="guia-pasos">
+      <div class="guia-header">📋 Pasos para este lote</div>
+      <div class="guia-body" id="guia-contenido"></div>
+    </div>
+
+    <button class="btn-reset" onclick="resetTodo()">↩ Calcular otra fórmula</button>
+  </div>
+
+  <div class="footer-app">
+    <strong>Calculadora Fórmula Exacta™</strong><br>
+    El Sistema de los 4 Tipos de Productos Aromáticos™ · Luna Leal
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// BASE DE DATOS DE FÓRMULAS
+// ══════════════════════════════════════════
+
+const PRODUCTOS = {
+  clasico: {
+    nombre: 'Wax Melts Clásicos',
+    ceras: {
+      soja:      { temp: 76, ajuste_clima: { frio: +3, templado: 0, caliente: -3 }, tiempo: 24, tip: 'La cera de soja necesita curado de 24-48h. La fragancia mejora notablemente con el reposo — no la uses ni vendas antes de las 24h.' },
+      parafina:  { temp: 65, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 4,  tip: 'La parafina solidifica rápido. Desmolda a las 4h pero espera 12h antes de vender para que el acabado sea brillante y parejo.' },
+      coco:      { temp: 55, ajuste_clima: { frio: +4, templado: 0, caliente: -4 }, tiempo: 6,  tip: 'La cera de coco es muy sensible al calor. En días calientes trabaja en la hora más fresca. Ideal para formas planas y simples.' },
+      blended:   { temp: 70, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 12, tip: 'La cera blended combina lo mejor de soja y parafina. El tiempo de curado es intermedio — espera al menos 12h antes de usar.' },
+      vegetal:   { temp: 72, ajuste_clima: { frio: +3, templado: 0, caliente: -3 }, tiempo: 18, tip: 'La cera vegetal genérica varía por marca. Si ves burbujas, sube 3°C la próxima vez. Si la superficie queda irregular, baja 3°C.' },
+    },
+    fragancias: { aceite: 0.10, esencial: 0.06, sintetica: 0.12 },
+    pasos: (d) => [
+      { n:1, t:'Pesa la cera', txt: `Pesa exactamente <strong>${d.gCera}g de cera ${d.ceraNombre}</strong> en un tazón resistente al calor.` },
+      { n:2, t:'Funde la cera', txt: `Derrite a baño maría o en microondas en intervalos de 30 segundos hasta que esté completamente líquida. Temperatura objetivo: <strong>${d.temp}°C</strong>.` },
+      { n:3, t:'Agrega el colorante', txt: `Cuando llegue a ${d.temp}°C agrega <strong>${d.coloranteTexto}</strong>. Mezcla durante 1 minuto hasta que el color sea uniforme.` },
+      { n:4, t:'Agrega la fragancia', txt: `Baja la cera a <strong>${d.temp - 5}°C</strong> antes de agregar la fragancia. Esto evita que se evapore. Agrega <strong>${d.gFrag}g de fragancia</strong> y mezcla 2 minutos.` },
+      { n:5, t:'Vierte en el molde', txt: `Vierte lentamente en el molde de ${d.moldeNombre}. Golpea suavemente el molde contra la mesa para eliminar burbujas de aire.` },
+      { n:6, t:'Enfriamiento', txt: `Deja reposar <strong>${d.tiempo} horas</strong> a temperatura ambiente. NO muevas el molde ni lo pongas en el refrigerador.` },
+      { n:7, t:'Desmolda', txt: `Después de <strong>${d.tiempo}h</strong> presiona suavemente el molde por debajo. Si no sale solo, espera 2h más. Nunca fuerces.` },
+    ],
+  },
+
+  tablas: {
+    nombre: 'Wax Melts en Tablas',
+    ceras: {
+      soja:      { temp: 74, ajuste_clima: { frio: +3, templado: 0, caliente: -3 }, tiempo: 36, tip: 'Para tablas, la soja da una superficie mate perfecta. El curado largo (36h) es clave para que no se cuarteen los bordes.' },
+      parafina:  { temp: 63, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 8,  tip: 'La parafina da tablas con acabado brillante similar a boutique. Vierte muy despacio para evitar líneas de enfriamiento.' },
+      coco:      { temp: 53, ajuste_clima: { frio: +4, templado: 0, caliente: -4 }, tiempo: 10, tip: 'El coco da tablas cremosas y suaves. Perfectas para incluir flores secas — agrégatelas cuando la cera empiece a opacarse.' },
+      blended:   { temp: 68, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 20, tip: 'La cera blended es ideal para tablas — da acabado semibrilante y resiste mejor los cambios de temperatura al transportar.' },
+      vegetal:   { temp: 70, ajuste_clima: { frio: +3, templado: 0, caliente: -3 }, tiempo: 24, tip: 'Para tablas con cera vegetal, vierte a temperatura más baja de lo normal para evitar el efecto "piel de naranja".' },
+    },
+    fragancias: { aceite: 0.09, esencial: 0.05, sintetica: 0.11 },
+    pasos: (d) => [
+      { n:1, t:'Prepara el molde', txt: `Coloca el molde rectangular plano sobre una superficie <strong>completamente nivelada</strong>. Para tablas, el nivel es crítico para que no queden más gruesas de un lado.` },
+      { n:2, t:'Funde la cera', txt: `Funde <strong>${d.gCera}g de cera ${d.ceraNombre}</strong>. Temperatura objetivo: <strong>${d.temp}°C</strong>. Más baja que los wax clásicos para mejor acabado de superficie.` },
+      { n:3, t:'Agrega colorante', txt: `Agrega <strong>${d.coloranteTexto}</strong>. Para tablas, los colores en capas o el efecto mármol se logran dividiendo la cera en 2-3 recipientes con diferentes colores.` },
+      { n:4, t:'Agrega fragancia', txt: `A <strong>${d.temp - 4}°C</strong>, agrega <strong>${d.gFrag}g de fragancia</strong>. Para tablas se usa ligeramente menos fragancia que en clásicos — el aroma se concentra más por la superficie plana.` },
+      { n:5, t:'Agrega decoraciones', txt: `Vierte la mitad de la cera, espera 3 minutos y coloca flores secas, especias o elementos decorativos. Luego vierte el resto para sellarlos.` },
+      { n:6, t:'Enfriamiento largo', txt: `Las tablas necesitan <strong>${d.tiempo} horas</strong> de reposo. No las muevas hasta que estén completamente frías y sólidas al tacto.` },
+      { n:7, t:'Corte y acabado', txt: `Una vez sólidas, si quieres romperlas en piezas usa un cuchillo con filo caliente. Para bordes limpios, calienta la hoja 5 segundos antes de cortar.` },
+    ],
+  },
+
+  squeebles: {
+    nombre: 'Wax Squeebles',
+    ceras: {
+      soja:      { temp: 62, ajuste_clima: { frio: +4, templado: 0, caliente: -5 }, tiempo: 48, tip: 'Los squeebles con soja tienen textura suave perfecta. El curado largo (48h) es lo que da esa consistencia elástica característica. NO acortes este tiempo.' },
+      parafina:  { temp: 58, ajuste_clima: { frio: +3, templado: 0, caliente: -4 }, tiempo: 24, tip: 'Parafina para squeebles da más firmeza. Si quedan muy duros, agrega 5% más de aceite mineral la próxima vez.' },
+      coco:      { temp: 50, ajuste_clima: { frio: +5, templado: 0, caliente: -5 }, tiempo: 36, tip: 'El coco da squeebles más cremosos y con mejor "bounce". En climas calientes pueden quedar pegajosos — refrigera 30 min antes de desmoldar.' },
+      blended:   { temp: 60, ajuste_clima: { frio: +3, templado: 0, caliente: -4 }, tiempo: 36, tip: 'La cera blended es la más versátil para squeebles — equilibra suavidad y firmeza. Ideal para empezar.' },
+      vegetal:   { temp: 63, ajuste_clima: { frio: +3, templado: 0, caliente: -3 }, tiempo: 30, tip: 'Con cera vegetal los squeebles pueden quedar más frágiles. Agrega 3-5% de aceite de ricino para mejorar la elasticidad.' },
+    },
+    fragancias: { aceite: 0.12, esencial: 0.07, sintetica: 0.14 },
+    pasos: (d) => [
+      { n:1, t:'Temperatura baja es clave', txt: `Los squeebles se vierten a temperatura <strong>mucho más baja (${d.temp}°C)</strong>. Esto es lo que crea la textura característica. Si viertes más caliente pierdes el efecto.` },
+      { n:2, t:'Funde la cera', txt: `Funde <strong>${d.gCera}g de cera ${d.ceraNombre}</strong>. Usa termómetro — la diferencia de 5°C cambia completamente la textura final.` },
+      { n:3, t:'Colorante intenso', txt: `Los squeebles necesitan colores vibrantes para el efecto visual. Usa <strong>${d.coloranteTexto}</strong>. Para múltiples colores, divide en porciones iguales.` },
+      { n:4, t:'Agrega fragancia', txt: `A exactamente <strong>${d.temp - 3}°C</strong>, agrega <strong>${d.gFrag}g</strong>. Los squeebles admiten más fragancia que otros productos — es parte de su atractivo sensorial.` },
+      { n:5, t:'Vierte en moldes pequeños', txt: `Vierte en moldes de formas divertidas (donuts, osos, flores). Llena hasta el borde — los squeebles no encogen tanto como los wax clásicos.` },
+      { n:6, t:'Curado largo obligatorio', txt: `<strong>${d.tiempo} horas</strong> mínimo. El curado es lo que crea la textura suave. Si los desmoldas antes, quedan frágiles y se rompen al apretarlos.` },
+      { n:7, t:'Prueba de textura', txt: `Antes de vender, aprieta cada pieza suavemente. Debe ceder sin romperse y volver a su forma. Si se rompe, necesita más tiempo de curado.` },
+    ],
+  },
+
+  gel: {
+    nombre: 'Wax en Gel',
+    ceras: {
+      soja:      { temp: 85, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 48, tip: 'El gel de soja es el más claro y translúcido. Cura lento (48h) pero el resultado es espectacular. Evita moverlo durante el curado.' },
+      parafina:  { temp: 80, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 24, tip: 'El gel de parafina es más fácil de trabajar para principiantes. Da buena claridad y acepta bien los elementos decorativos.' },
+      coco:      { temp: 75, ajuste_clima: { frio: +3, templado: 0, caliente: -4 }, tiempo: 36, tip: 'El gel de coco puede quedar más opaco. Para máxima claridad, filtra la cera fundida antes de verter.' },
+      blended:   { temp: 82, ajuste_clima: { frio: +2, templado: 0, caliente: -2 }, tiempo: 36, tip: 'Blended para gel da buena transparencia y es más estable en temperatura. Recomendado si es tu primer gel.' },
+      vegetal:   { temp: 83, ajuste_clima: { frio: +2, templado: 0, caliente: -3 }, tiempo: 30, tip: 'La cera vegetal para gel requiere fragrancias específicas compatibles — no todas las fragancias funcionan en gel y pueden causar turbidez.' },
+    },
+    fragancias: { aceite: 0.08, esencial: 0.04, sintetica: 0.10 },
+    pasos: (d) => [
+      { n:1, t:'Recipiente de vidrio obligatorio', txt: `El wax en gel SOLO se puede hacer en recipientes de vidrio resistente al calor (no plástico). El efecto translúcido se pierde en moldes opacos.` },
+      { n:2, t:'Temperatura más alta', txt: `Funde <strong>${d.gCera}g de cera ${d.ceraNombre}</strong> hasta <strong>${d.temp}°C</strong>. El gel necesita más temperatura que los otros productos para quedar completamente líquido y sin burbujas.` },
+      { n:3, t:'Colorantes especiales para gel', txt: `Usa solo colorantes específicos para gel o wax en gel. Los colorantes normales pueden causar turbidez. Cantidad: <strong>${d.coloranteTexto}</strong>.` },
+      { n:4, t:'Fragancia compatible', txt: `A <strong>${d.temp - 5}°C</strong> agrega <strong>${d.gFrag}g de fragancia</strong>. Usa menos fragancia que en otros productos — el gel proyecta el aroma más eficientemente.` },
+      { n:5, t:'Decoraciones internas', txt: `Coloca las flores secas, cristales o elementos decorativos dentro del recipiente ANTES de verter. Acomódalos con palillo — quedarán suspendidos en el gel.` },
+      { n:6, t:'Vierte sin burbujas', txt: `Vierte el gel muy lentamente, inclinando el recipiente. Las burbujas arruinan el efecto translúcido. Si aparecen, usa un soplete frío para eliminarlas en los primeros 2 minutos.` },
+      { n:7, t:'Curado sin mover', txt: `<strong>${d.tiempo} horas</strong> completamente inmóvil. El gel es más sensible al movimiento durante el curado — cualquier vibración puede crear ondas visibles en el producto final.` },
+    ],
+  },
+};
+
+const COLORANTES = {
+  polvo:   (g) => `${Math.max(0.1, +(g * 0.003).toFixed(2))}g de colorante en polvo (punta de cuchillo por cada 100g de cera)`,
+  liquido: (g) => `${Math.max(2, Math.round(g * 0.01))} gotas de colorante líquido`,
+  bloques: (g) => `${+(g * 0.02).toFixed(1)}g de bloque de color (un trozo pequeño de 2% del peso de cera)`,
+  ninguno: (g) => 'Sin colorante — producto en color natural de la cera',
+};
+
+const MOLDES = {
+  silicona:       'silicona flexible',
+  plastico:       'plástico rígido',
+  metal:          'metal/aluminio',
+  policarbonato:  'policarbonato',
+};
+
+const CERAS_NOMBRES = {
+  soja: 'de soja', parafina: 'parafina', coco: 'de coco',
+  blended: 'blended', vegetal: 'vegetal',
+};
+
+const FRAGANCIAS_NOMBRES = {
+  aceite: 'aceite de fragancia', esencial: 'aceite esencial', sintetica: 'fragancia sintética',
+};
+
+// ══════════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════════
+let productoActivo = 'clasico';
+
+function seleccionarProducto(tipo, el) {
+  productoActivo = tipo;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('activo'));
+  el.classList.add('activo');
+
+  // Mostrar/ocultar campo molde según producto
+  const campoMolde = document.getElementById('campo-molde');
+  campoMolde.style.display = (tipo === 'tablas' || tipo === 'gel') ? 'none' : 'block';
+
+  resetResultado();
+}
+
+function resetResultado() {
+  document.getElementById('resultado').classList.remove('visible');
+}
+
+function resetTodo() {
+  document.getElementById('cera').value = '';
+  document.getElementById('gramos').value = '';
+  document.getElementById('fragancia').value = '';
+  document.getElementById('colorante').value = '';
+  document.getElementById('molde').value = '';
+  document.getElementById('clima').value = '';
+  resetResultado();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════
+// CALCULAR
+// ══════════════════════════════════════════
+function calcular() {
+  const cera      = document.getElementById('cera').value;
+  const gramos    = parseFloat(document.getElementById('gramos').value);
+  const fragancia = document.getElementById('fragancia').value;
+  const colorante = document.getElementById('colorante').value;
+  const molde     = document.getElementById('molde').value;
+  const clima     = document.getElementById('clima').value;
+
+  // Validación
+  const errores = [];
+  if (!cera)      errores.push('tipo de cera');
+  if (!gramos || gramos < 50) errores.push('cantidad de gramos (mínimo 50g)');
+  if (!fragancia) errores.push('tipo de fragancia');
+  if (!colorante) errores.push('tipo de colorante');
+  if (!clima)     errores.push('temperatura de tu ciudad');
+
+  if (errores.length > 0) {
+    alert(`Por favor completa: ${errores.join(', ')}.`);
+    return;
+  }
+
+  const producto = PRODUCTOS[productoActivo];
+  const datosCera = producto.ceras[cera];
+  const pctFrag = producto.fragancias[fragancia];
+
+  // Cálculos
+  const ajusteClima = datosCera.ajuste_clima[clima] || 0;
+  const tempFinal = datosCera.temp + ajusteClima;
+  const gFrag = Math.round(gramos * pctFrag);
+  const gCera = gramos - gFrag;
+  const tiempo = datosCera.tiempo;
+  const coloranteTexto = colorante !== 'ninguno' ? COLORANTES[colorante](gramos) : COLORANTES.ninguno(gramos);
+  const moldeNombre = MOLDES[molde] || 'tu molde';
+  const ceraNombre = CERAS_NOMBRES[cera] || cera;
+
+  // Mostrar resultados base
+  document.getElementById('r-temp').textContent = tempFinal + '°C';
+  document.getElementById('r-frag').textContent = gFrag + 'g';
+  document.getElementById('r-tiempo').textContent = tiempo + 'h';
+  document.getElementById('r-tip').textContent = datosCera.tip;
+  document.getElementById('r-gramos-label').textContent = gramos;
+  document.getElementById('r-colorante-info').textContent = coloranteTexto;
+
+  // Alerta clima
+  const alertaClima = document.getElementById('alerta-clima');
+  const alertaTexto = document.getElementById('alerta-clima-texto');
+
+  if (clima === 'caliente') {
+    alertaTexto.textContent = `Hace calor en tu ciudad. La temperatura de vertido se ajustó ${Math.abs(ajusteClima)}°C hacia abajo (${tempFinal}°C en lugar de ${datosCera.temp}°C). Trabaja en la parte más fresca del día y ten el molde a temperatura ambiente antes de verter.`;
+    alertaClima.classList.add('visible');
+  } else if (clima === 'frio') {
+    alertaTexto.textContent = `Hace frío en tu ciudad. La temperatura de vertido se ajustó ${ajusteClima}°C hacia arriba (${tempFinal}°C en lugar de ${datosCera.temp}°C). Precalienta el molde con agua tibia y sécalo bien antes de verter.`;
+    alertaClima.classList.add('visible');
+  } else {
+    alertaClima.classList.remove('visible');
+  }
+
+  // Guía de pasos
+  const pasosFn = producto.pasos;
+  const datosParaPasos = {
+    temp: tempFinal, gFrag, gCera, tiempo, gramos,
+    ceraNombre, moldeNombre,
+    coloranteTexto, fragNombre: FRAGANCIAS_NOMBRES[fragancia] || fragancia,
+  };
+
+  const pasos = pasosFn(datosParaPasos);
+  const guiaContenido = document.getElementById('guia-contenido');
+  guiaContenido.innerHTML = pasos.map(p => `
+    <div class="paso">
+      <div class="paso-num">${p.n}</div>
+      <div class="paso-texto"><strong>${p.t}:</strong> ${p.txt}</div>
+    </div>
+  `).join('');
+
+  // Mostrar resultado
+  document.getElementById('resultado').classList.add('visible');
+
+  // Scroll suave al resultado
+  setTimeout(() => {
+    document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// Inicializar: ocultar campo molde en tablas y gel
+document.getElementById('campo-molde').style.display = 'block';
+</script>
+</body>
+</html>
